@@ -474,6 +474,9 @@ footer{margin-top:40px;color:var(--muted);font-size:0.8rem;max-width:80ch}
               <option value="기타">기타</option>
             </select>
           </label>
+          <label>병리 상세
+            <textarea id="pathDetail" placeholder="예: Mucinous borderline tumor, intestinal type, 14 cm, capsule intact, FIGO IA"></textarea>
+          </label>
           <label>CT 소견
             <textarea id="ctNote" placeholder="예: 8 cm 다방성 낭성 종물, 고형 성분 조영증강, 림프절 비대 없음"></textarea>
           </label>
@@ -544,6 +547,7 @@ footer{margin-top:40px;color:var(--muted);font-size:0.8rem;max-width:80ch}
           <option value="기타">기타</option>
         </select>
       </label>
+      <label>병리 상세<textarea id="ePathDetail" placeholder="조직형, 크기, 피막 침범, 병기, IHC 등"></textarea></label>
       <label>O-RADS MRI
         <select id="eMr">
           <option value="">미시행</option>
@@ -1048,7 +1052,7 @@ footer{margin-top:40px;color:var(--muted);font-size:0.8rem;max-width:80ch}
   function matches(c){
     if(pfEl.value && c.path!==pfEl.value) return false;
     const q=qEl.value.trim().toLowerCase(); if(!q) return true;
-    return [c.caseId,c.findings,c.memo,c.ct,c.mri,c.path,c.reason,exam(c)].some(x=>String(x||'').toLowerCase().includes(q));
+    return [c.caseId,c.findings,c.memo,c.ct,c.mri,c.path,c.pathDetail,c.reason,exam(c)].some(x=>String(x||'').toLowerCase().includes(q));
   }
 
   function renderLog(){
@@ -1069,11 +1073,11 @@ footer{margin-top:40px;color:var(--muted);font-size:0.8rem;max-width:80ch}
     const list=cases.filter(matches).sort((a,b)=> (exam(b)||'').localeCompare(exam(a)||'') || ((b.updated||0)-(a.updated||0)));
     fc.textContent = list.length===cases.length ? '전체 '+cases.length+'건' : cases.length+'건 중 '+list.length+'건';
     if(!list.length){ tb.innerHTML='<div class="empty">조건에 맞는 기록이 없습니다. 검색어나 병리 결과 필터를 바꿔 보세요.</div>'; renderAnalysis(); return; }
-    let t='<table><thead><tr><th></th><th>검사일</th><th>증례 번호</th><th>O-RADS US</th><th>IOTA</th><th>ADNEX</th><th>O-RADS MRI</th><th>종양표지자</th><th>병리</th><th>CT</th><th>MRI</th><th>소견</th><th>메모</th></tr></thead><tbody>';
+    let t='<table><thead><tr><th></th><th>검사일</th><th>증례 번호</th><th>O-RADS US</th><th>IOTA</th><th>ADNEX</th><th>O-RADS MRI</th><th>종양표지자</th><th>병리</th><th>병리 상세</th><th>CT</th><th>MRI</th><th>소견</th><th>메모</th></tr></thead><tbody>';
     list.forEach(c=>{
       const ax=c.adnex?pct(c.adnex.total):'';
       const mr=(typeof c.mriScore==='number')?'<span class="pill" style="background:'+riskColor(c.mriScore)+'">'+c.mriScore+'</span>':'';
-      t+='<tr><td><div class="rowbtns"><button class="edit" data-id="'+c.id+'">수정</button><button class="del" data-id="'+c.id+'">삭제</button></div></td><td>'+esc(exam(c))+'</td><td>'+esc(c.caseId||'')+'</td><td><span class="pill" style="background:'+riskColor(c.score)+'">'+c.score+'</span></td><td>'+esc(c.iota||'')+'</td><td>'+esc(ax)+'</td><td>'+mr+'</td><td class="wrap-cell">'+esc(tmText(c.tm))+'</td><td>'+esc(c.path)+'</td><td class="wrap-cell">'+esc(c.ct||'')+'</td><td class="wrap-cell">'+esc(c.mri||'')+'</td><td class="wrap-cell">'+esc(c.findings)+'</td><td class="wrap-cell">'+esc(c.memo||'')+'</td></tr>';
+      t+='<tr><td><div class="rowbtns"><button class="edit" data-id="'+c.id+'">수정</button><button class="del" data-id="'+c.id+'">삭제</button></div></td><td>'+esc(exam(c))+'</td><td>'+esc(c.caseId||'')+'</td><td><span class="pill" style="background:'+riskColor(c.score)+'">'+c.score+'</span></td><td>'+esc(c.iota||'')+'</td><td>'+esc(ax)+'</td><td>'+mr+'</td><td class="wrap-cell">'+esc(tmText(c.tm))+'</td><td>'+esc(c.path)+'</td><td class="wrap-cell">'+esc(c.pathDetail||'')+'</td><td class="wrap-cell">'+esc(c.ct||'')+'</td><td class="wrap-cell">'+esc(c.mri||'')+'</td><td class="wrap-cell">'+esc(c.findings)+'</td><td class="wrap-cell">'+esc(c.memo||'')+'</td></tr>';
     });
     t+='</tbody></table>';
     tb.innerHTML=t;
@@ -1098,6 +1102,7 @@ footer{margin-top:40px;color:var(--muted);font-size:0.8rem;max-width:80ch}
     document.getElementById('eDate').value=exam(c)||'';
     document.getElementById('eCase').value=c.caseId||'';
     document.getElementById('ePath').value=PATHS.includes(c.path)?c.path:'미확인';
+    document.getElementById('ePathDetail').value=c.pathDetail||'';
     document.getElementById('eMr').value=(typeof c.mriScore==='number')?String(c.mriScore):'';
     document.getElementById('eCt').value=c.ct||'';
     document.getElementById('eMri').value=c.mri||'';
@@ -1110,6 +1115,7 @@ footer{margin-top:40px;color:var(--muted);font-size:0.8rem;max-width:80ch}
     c.examDate=document.getElementById('eDate').value||exam(c);
     c.caseId=document.getElementById('eCase').value.trim();
     c.path=document.getElementById('ePath').value;
+    c.pathDetail=document.getElementById('ePathDetail').value.trim();
     const mv=document.getElementById('eMr').value;
     if(mv===''){ delete c.mriScore; } else if(String(c.mriScore)!==mv){ c.mriScore=+mv; c.mriReason='수정 화면에서 직접 입력'; }
     c.ct=document.getElementById('eCt').value.trim();
@@ -1139,6 +1145,7 @@ footer{margin-top:40px;color:var(--muted);font-size:0.8rem;max-width:80ch}
       ct: document.getElementById('ctNote').value.trim(),
       mri: document.getElementById('mriNote').value.trim(),
       path: document.getElementById('path').value,
+      pathDetail: document.getElementById('pathDetail').value.trim(),
       memo: document.getElementById('memo').value.trim(),
       updated: now
     };
@@ -1147,7 +1154,7 @@ footer{margin-top:40px;color:var(--muted);font-size:0.8rem;max-width:80ch}
     const ok = store(cases);
     const st=document.getElementById('saveStatus');
     st.textContent = ok ? '저장했습니다. 아래 증례 기록에서 확인하세요.' : '이 브라우저에서는 저장 공간을 쓸 수 없어 이번 방문 동안만 유지됩니다.';
-    document.getElementById('caseId').value=''; document.getElementById('memo').value=''; document.getElementById('path').value='미확인';
+    document.getElementById('caseId').value=''; document.getElementById('memo').value=''; document.getElementById('path').value='미확인'; document.getElementById('pathDetail').value='';
     document.getElementById('ctNote').value=''; document.getElementById('mriNote').value='';
     clearTm(); clearAdnex(); clearMri();
     qEl.value=''; pfEl.value='';
@@ -1256,7 +1263,7 @@ footer{margin-top:40px;color:var(--muted);font-size:0.8rem;max-width:80ch}
     const tmHead=[]; TM.forEach(m=>{ tmHead.push(m.n+' ('+m.u+')', m.n+' 판정'); });
     const adxHead=['ADNEX 모델','ADNEX 악성 위험(%)','ADNEX 양성(%)','ADNEX Borderline(%)','ADNEX Stage I(%)','ADNEX Stage II-IV(%)','ADNEX 전이성(%)',
       'ADNEX 나이','ADNEX 병변 직경(mm)','ADNEX 고형 성분 직경(mm)','ADNEX 방 10개 초과','ADNEX papillary 개수','ADNEX shadow','ADNEX 복수','ADNEX 부인종양 전문 기관'];
-    const head=['검사일','기록일','증례번호','O-RADS US','판정근거','소견','IOTA Simple Rules'].concat(adxHead,['O-RADS MRI','O-RADS MRI 근거'],tmHead,['CT 소견','MRI 소견','폐경상태','병리','메모']);
+    const head=['검사일','기록일','증례번호','O-RADS US','판정근거','소견','IOTA Simple Rules'].concat(adxHead,['O-RADS MRI','O-RADS MRI 근거'],tmHead,['CT 소견','MRI 소견','폐경상태','병리','병리 상세','메모']);
     const r1=v=>v==null?'':Math.round(v*1000)/10;
     const rows=cases.slice().sort((a,b)=>(exam(a)||'').localeCompare(exam(b)||'')).map(c=>{
       const tmCols=[]; TM.forEach(m=>{ const x=c.tm&&c.tm[m.k]; tmCols.push(x?x.v:'', x?x.st:''); });
@@ -1264,7 +1271,7 @@ footer{margin-top:40px;color:var(--muted);font-size:0.8rem;max-width:80ch}
       const adxCols = a ? [a.model, r1(a.total), r1(a.p.benign), r1(a.p.bl), r1(a.p.s1), r1(a.p.s24), r1(a.p.met),
         i.age, i.lesion, i.solid, YN(i.locules), i.pp>=4?'4개 이상':i.pp, YN(i.shadows), YN(i.ascites), YN(i.onc)] : adxHead.map(()=> '');
       const mrCols=[typeof c.mriScore==='number'?c.mriScore:'', c.mriReason||''];
-      return [exam(c),c.date,c.caseId,c.score,c.reason,c.findings,c.iota||''].concat(adxCols,mrCols,tmCols,[c.ct||'',c.mri||'',c.meno,c.path,c.memo]).map(q).join(',');
+      return [exam(c),c.date,c.caseId,c.score,c.reason,c.findings,c.iota||''].concat(adxCols,mrCols,tmCols,[c.ct||'',c.mri||'',c.meno,c.path,c.pathDetail||'',c.memo]).map(q).join(',');
     });
     return [head.map(q).join(',')].concat(rows).join('\n');
   }
