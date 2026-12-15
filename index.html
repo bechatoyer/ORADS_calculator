@@ -69,6 +69,44 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .rules .check{margin-bottom:10px;font-size:0.92rem}
 @media (max-width:600px){.rules{grid-template-columns:1fr}}
 .iota-v{font-size:1.25rem;font-weight:700;margin:2px 0 4px}
+.tm-grid{display:grid;grid-template-columns:minmax(96px,1.2fr) minmax(80px,1fr) minmax(80px,1fr) 64px;gap:8px 10px;align-items:center}
+.tm-grid .h{font-size:0.78rem;color:var(--muted)}
+.tm-grid .nm{font-weight:600;font-size:0.92rem}
+.tm-grid .nm small{display:block;font-weight:400;color:var(--muted);font-size:0.74rem}
+.tm-grid input{font:inherit;font-size:0.92rem;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--sunk);color:var(--ink)}
+.tm-grid input.cut{font-size:0.85rem;color:var(--muted)}
+.tm-st{font-size:0.82rem;font-weight:700;text-align:center;border-radius:6px;padding:4px 0}
+.tm-st.up{background:var(--r5);color:#fff}
+.tm-st.ok{background:var(--accent-soft);color:var(--r2)}
+.tm-st.na{color:var(--muted)}
+@media (max-width:480px){.tm-grid{grid-template-columns:1fr 1fr 1fr 56px}}
+.adx-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.adx-nums label{font-weight:600;font-size:0.88rem;display:grid;gap:6px;align-content:start}
+.adx-nums .size-row input{width:100%;min-width:0}
+@media (max-width:600px){.adx-nums{grid-template-columns:1fr 1fr}}
+.adx-total{display:flex;align-items:baseline;gap:10px;margin:2px 0 4px}
+.adx-total b{font-size:2rem;line-height:1;font-weight:700}
+.adx-rows{display:grid;gap:7px;margin-top:14px}
+.adx-row{display:grid;grid-template-columns:92px 1fr 52px;align-items:center;gap:8px;font-size:0.86rem}
+.adx-row .tr{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.adx-row .tr i{display:block;height:100%;border-radius:4px}
+.adx-row .pc{text-align:right;font-variant-numeric:tabular-nums}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters input,.filters select{font:inherit;font-size:0.92rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.filters input{flex:1 1 220px;min-width:0}
+.rowbtns{display:flex;gap:6px}
+.edit{font:inherit;font-size:0.82rem;font-weight:600;color:var(--accent);background:transparent;border:1px solid var(--line);border-radius:7px;padding:4px 10px;cursor:pointer}
+dialog{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--surface);color:var(--ink);width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto}
+dialog::backdrop{background:rgba(10,20,26,.45)}
+.dlg-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+.ana{display:grid;gap:16px}
+.ana .scroll td,.ana .scroll th{text-align:center}
+.ana .scroll td:first-child,.ana .scroll th:first-child{text-align:left}
+.ana .big{font-weight:700}
+.ana .sub{display:block;font-size:0.76rem;color:var(--muted);font-weight:400}
+.ana-sum{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:0.92rem}
+.ana-sum b{font-size:1.1rem}
+.del{font:inherit;font-size:0.82rem;font-weight:600;color:var(--r5);background:transparent;border:1px solid var(--line);border-radius:7px;padding:4px 10px;cursor:pointer;text-decoration:none}
 
 /* Result */
 .result{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}
@@ -115,7 +153,6 @@ td.wrap-cell{white-space:normal;min-width:220px}
 th{font-weight:600;color:var(--muted);background:var(--sunk)}
 tr:last-child td{border-bottom:0}
 .pill{display:inline-block;min-width:26px;text-align:center;font-weight:700;color:#fff;border-radius:6px;padding:1px 6px}
-.del{font:inherit;background:none;border:0;color:var(--muted);cursor:pointer;text-decoration:underline;font-size:0.82rem}
 .xtab td,.xtab th{text-align:center}
 .xtab th:first-child,.xtab td:first-child{text-align:left}
 .empty{padding:22px;color:var(--muted)}
@@ -142,7 +179,7 @@ footer{margin-top:40px;color:var(--muted);font-size:0.8rem;max-width:80ch}
 <div class="wrap">
   <header>
     <h1>O-RADS + IOTA 계산기</h1>
-    <p>초음파 소견을 고르면 O-RADS US v2022 점수와 권고 관리, IOTA Simple Rules 판정을 함께 보여줍니다. 판정한 증례에 병리 결과를 붙여 기록해 두면 나중에 비교 분석용 데이터가 됩니다.</p>
+    <p>초음파 소견을 고르면 O-RADS US v2022 점수와 권고 관리, IOTA Simple Rules 판정, ADNEX 위험도를 함께 보여주고, MRI를 찍었다면 O-RADS MRI 점수도 계산합니다. 판정한 증례에 병리 결과를 붙여 기록해 두면 나중에 비교 분석용 데이터가 됩니다.</p>
   </header>
 
   <div class="grid">
@@ -296,14 +333,134 @@ footer{margin-top:40px;color:var(--muted);font-size:0.8rem;max-width:80ch}
           </div>
         </div>
       </section>
+
+      <section class="step">
+        <div class="step-head"><span class="step-num">5</span><h2>종양표지자</h2></div>
+        <p class="field-hint" style="margin:0 0 14px">수치를 넣으면 기준치와 비교해 상승 여부를 표시합니다. 기준치는 검사 장비마다 다르니 병원 기준에 맞게 고쳐 쓰세요. 고친 기준치는 이 기기에 기억됩니다. 판정 점수에는 반영되지 않고 기록에만 저장됩니다.</p>
+        <div class="tm-grid" id="tmGrid"></div>
+      </section>
+
+      <section class="step" id="adxSec">
+        <div class="step-head"><span class="step-num">6</span><h2>IOTA ADNEX</h2></div>
+        <p class="field-hint" style="margin:0 0 14px">IOTA 용어 정의를 따릅니다. CA-125는 5번 칸에 넣은 값을 자동으로 쓰고, 비어 있으면 CA-125 없는 모델로 계산합니다.</p>
+        <div class="adx-nums">
+          <label>나이<span class="size-row"><input id="axAge" type="number" inputmode="numeric" min="0" max="120" step="1" placeholder="예: 52"><span>세</span></span></label>
+          <label>병변 최대 직경<span class="size-row"><input id="axLes" type="number" inputmode="decimal" min="0" step="any" placeholder="예: 80"><span>mm</span></span></label>
+          <label>가장 큰 고형 성분 최대 직경<span class="size-row"><input id="axSol" type="number" inputmode="decimal" min="0" step="any" placeholder="없으면 0"><span>mm</span></span></label>
+        </div>
+        <div class="field">
+          <span class="field-label">낭종 방(locule) 10개 초과</span>
+          <div class="seg"><button data-k="ax_loc" data-v="1">예</button><button data-k="ax_loc" data-v="0">아니오</button></div>
+        </div>
+        <div class="field">
+          <span class="field-label">Papillary projection 개수</span>
+          <div class="seg"><button data-k="ax_pp" data-v="0">0</button><button data-k="ax_pp" data-v="1">1</button><button data-k="ax_pp" data-v="2">2</button><button data-k="ax_pp" data-v="3">3</button><button data-k="ax_pp" data-v="4">4개 이상</button></div>
+        </div>
+        <div class="field">
+          <span class="field-label">Acoustic shadow</span>
+          <div class="seg"><button data-k="ax_sh" data-v="1">있음</button><button data-k="ax_sh" data-v="0">없음</button></div>
+        </div>
+        <div class="field">
+          <span class="field-label">복수</span>
+          <p class="field-hint">더글라스와(pouch of Douglas) 밖까지 고인 액체</p>
+          <div class="seg"><button data-k="ax_asc" data-v="1">있음</button><button data-k="ax_asc" data-v="0">없음</button></div>
+        </div>
+        <div class="field">
+          <span class="field-label">검사 기관</span>
+          <p class="field-hint">한 번 고르면 이 기기에 기억됩니다.</p>
+          <div class="seg wide"><button data-k="ax_onc" data-v="1">부인종양 전문 기관<small>Oncology referral centre</small></button><button data-k="ax_onc" data-v="0">그 외 병원</button></div>
+        </div>
+      </section>
+
+      <section class="step" id="mrSec">
+        <div class="step-head"><span class="step-num">7</span><h2>O-RADS MRI</h2></div>
+        <p class="field-hint" style="margin:0 0 14px">MRI를 찍은 케이스만 입력하세요. 병변이 여러 개면 가장 높은 점수의 병변으로 판정합니다.</p>
+        <div class="field">
+          <span class="field-label">MRI 평가</span>
+          <div class="seg wide">
+            <button data-k="mr_done" data-v="1">평가 완료</button>
+            <button data-k="mr_done" data-v="0">평가 불완전<small>조영 영상 없음 등</small></button>
+            <button data-k="mr_done" data-v="na">MRI 미시행</button>
+          </div>
+        </div>
+        <div class="field" data-mf="mr_perit" hidden>
+          <span class="field-label">복막, 장간막, 대망 결절 또는 불규칙 비후</span>
+          <p class="field-hint">복수 유무와 관계없이</p>
+          <div class="seg"><button data-k="mr_perit" data-v="1">있음</button><button data-k="mr_perit" data-v="0">없음</button></div>
+        </div>
+        <div class="field" data-mf="mr_type" hidden>
+          <span class="field-label">병변 종류</span>
+          <div class="seg wide">
+            <button data-k="mr_type" data-v="none">병변 없음, 생리적 소견<small>폐경 전 3 cm 이하 follicle, hemorrhagic cyst, corpus luteum</small></button>
+            <button data-k="mr_type" data-v="tube">Hydrosalpinx, paraovarian cyst<small>단순 액체, 조영증강 고형 조직 없음</small></button>
+            <button data-k="mr_type" data-v="uni">Unilocular cyst<small>조영증강 고형 조직 없음</small></button>
+            <button data-k="mr_type" data-v="multi">Multilocular cyst<small>조영증강 고형 조직 없음, 지방 없음</small></button>
+            <button data-k="mr_type" data-v="lipid">지방 함유 병변</button>
+            <button data-k="mr_type" data-v="solid">조영증강 고형 조직 있음<small>지방 없음. Papillary, mural nodule, 불규칙 격막·벽 등</small></button>
+          </div>
+        </div>
+        <div class="field" data-mf="mr_wall" hidden>
+          <span class="field-label">벽 조영증강</span>
+          <div class="seg"><button data-k="mr_wall" data-v="none">없음</button><button data-k="mr_wall" data-v="smooth">Smooth 조영증강</button></div>
+        </div>
+        <div class="field" data-mf="mr_fluid" hidden>
+          <span class="field-label">내용물</span>
+          <div class="seg wide">
+            <button data-k="mr_fluid" data-v="simple">Simple 또는 endometriotic</button>
+            <button data-k="mr_fluid" data-v="other">Hemorrhagic, proteinaceous, mucinous</button>
+          </div>
+        </div>
+        <div class="field" data-mf="mr_lipid" hidden>
+          <span class="field-label">조영증강 고형 조직</span>
+          <p class="field-hint">Rokitansky 결절의 경미한 조영증강은 '없음'으로 봅니다.</p>
+          <div class="seg wide">
+            <button data-k="mr_lipid" data-v="small">없음 또는 작은 Rokitansky 결절</button>
+            <button data-k="mr_lipid" data-v="large">많은 양의 조영증강 고형 조직</button>
+          </div>
+        </div>
+        <div class="field" data-mf="mr_dark" hidden>
+          <span class="field-label">고형 조직이 T2와 DWI에서 모두 균일하게 어두움</span>
+          <p class="field-hint">Dark T2 / dark DWI. 병변 전체가 어둡고 확산 제한이나 중간 신호 부분이 없을 때만 '예'</p>
+          <div class="seg"><button data-k="mr_dark" data-v="1">예</button><button data-k="mr_dark" data-v="0">아니오</button></div>
+        </div>
+        <div class="field" data-mf="mr_dce" hidden>
+          <span class="field-label">조영 방식</span>
+          <div class="seg wide">
+            <button data-k="mr_dce" data-v="dce">DCE (time-intensity curve)</button>
+            <button data-k="mr_dce" data-v="nodce">DCE 아님<small>30–40초 영상에서 자궁근층과 비교</small></button>
+          </div>
+        </div>
+        <div class="field" data-mf="mr_tic" hidden>
+          <span class="field-label">Time-intensity curve</span>
+          <p class="field-hint">자궁근층(myometrium) 곡선과 비교합니다.</p>
+          <div class="seg wide">
+            <button data-k="mr_tic" data-v="low">Low risk<small>완만하게 계속 상승, shoulder·plateau 없음</small></button>
+            <button data-k="mr_tic" data-v="int">Intermediate risk<small>초기 기울기가 자궁근층보다 완만, plateau 있음</small></button>
+            <button data-k="mr_tic" data-v="high">High risk<small>초기 기울기가 자궁근층보다 가파름, plateau 있음</small></button>
+          </div>
+        </div>
+        <div class="field" data-mf="mr_30" hidden>
+          <span class="field-label">30–40초 영상의 조영증강</span>
+          <p class="field-hint">DCE가 아니면 4점 또는 5점만 가능합니다.</p>
+          <div class="seg wide">
+            <button data-k="mr_30" data-v="le">자궁근층과 같거나 약함</button>
+            <button data-k="mr_30" data-v="gt">자궁근층보다 강함</button>
+          </div>
+        </div>
+      </section>
     </main>
 
     <aside class="result" id="result">
       <div class="card" id="resultCard"></div>
       <div class="card" id="iotaCard" style="margin-top:16px"></div>
+      <div class="card" id="adnexCard" style="margin-top:16px"></div>
+      <div class="card" id="mriCard" style="margin-top:16px"></div>
       <div class="card" style="margin-top:16px">
         <div class="save-form">
           <strong style="font-size:1rem">이 증례 기록하기</strong>
+          <label>검사일
+            <input id="examDate" type="date">
+          </label>
           <label>증례 번호
             <input id="caseId" type="text" placeholder="예: 2026-0142" autocomplete="off">
           </label>
@@ -316,6 +473,12 @@ footer{margin-top:40px;color:var(--muted);font-size:0.8rem;max-width:80ch}
               <option value="Malignant">Malignant</option>
               <option value="기타">기타</option>
             </select>
+          </label>
+          <label>CT 소견
+            <textarea id="ctNote" placeholder="예: 8 cm 다방성 낭성 종물, 고형 성분 조영증강, 림프절 비대 없음"></textarea>
+          </label>
+          <label>MRI 소견
+            <textarea id="mriNote" placeholder="예: O-RADS MRI 4, T2 저신호 고형 성분"></textarea>
           </label>
           <label>메모
             <textarea id="memo" placeholder="조직형, 추적 결과 등"></textarea>
@@ -330,21 +493,80 @@ footer{margin-top:40px;color:var(--muted);font-size:0.8rem;max-width:80ch}
 
   <section class="log" id="log">
     <h2>증례 기록</h2>
-    <p>O-RADS 판정과 병리 결과를 함께 모아 두는 곳입니다. 병리 결과가 나오면 항목을 다시 저장하지 말고 CSV로 옮겨 엑셀에서 정리하는 것을 권합니다.</p>
+    <p>판정과 병리 결과를 함께 모아 두는 곳입니다. 병리 결과나 CT·MRI가 나중에 나오면 해당 행의 수정 버튼으로 채우세요. 기록은 이 기기에만 저장되니 가끔 백업 파일을 저장해 두세요.</p>
     <div class="tools">
+      <button class="btn ghost" id="backupBtn">백업 파일 저장</button>
+      <button class="btn ghost" id="restoreBtn">백업 불러오기</button>
+      <input type="file" id="restoreFile" accept=".json,application/json" hidden>
       <button class="btn ghost" id="copyCsv">CSV 복사</button>
       <button class="btn danger" id="clearAll">전체 삭제</button>
-      <span class="status" id="logStatus" aria-live="polite"></span>
     </div>
+    <div class="status" id="logStatus" aria-live="polite"></div>
     <textarea id="csvBox" hidden readonly></textarea>
     <div class="two">
       <div class="scroll" id="xtab"></div>
+      <div class="filters">
+        <input type="search" id="q" placeholder="증례 번호, 소견, 메모 검색" aria-label="기록 검색">
+        <select id="pf" aria-label="병리 결과로 거르기">
+          <option value="">병리 결과 전체</option>
+          <option value="Benign cyst">Benign cyst</option>
+          <option value="Cystadenoma">Cystadenoma</option>
+          <option value="Borderline">Borderline</option>
+          <option value="Malignant">Malignant</option>
+          <option value="기타">기타</option>
+          <option value="미확인">미확인</option>
+        </select>
+        <span class="note" id="fcount"></span>
+      </div>
       <div class="scroll" id="table"></div>
     </div>
   </section>
 
+  <section class="log" id="analysis">
+    <h2>성능 분석</h2>
+    <p>병리 결과가 Benign cyst, Cystadenoma, Borderline, Malignant로 입력된 케이스만 씁니다. Borderline과 Malignant를 '악성'으로 봅니다. ADNEX와 O-RADS의 악성 위험에 borderline이 포함되기 때문입니다.</p>
+    <div id="anaBody"></div>
+  </section>
+
+  <dialog id="editDlg" aria-labelledby="editTitle">
+    <form method="dialog" class="save-form" id="editForm">
+      <strong id="editTitle" style="font-size:1.05rem">기록 수정</strong>
+      <p class="note" id="editSub" style="margin:0"></p>
+      <label>검사일<input id="eDate" type="date"></label>
+      <label>증례 번호<input id="eCase" type="text" autocomplete="off"></label>
+      <label>병리 결과
+        <select id="ePath">
+          <option value="미확인">미확인 (수술 전, 추적 중)</option>
+          <option value="Benign cyst">Benign cyst</option>
+          <option value="Cystadenoma">Cystadenoma</option>
+          <option value="Borderline">Borderline tumor</option>
+          <option value="Malignant">Malignant</option>
+          <option value="기타">기타</option>
+        </select>
+      </label>
+      <label>O-RADS MRI
+        <select id="eMr">
+          <option value="">미시행</option>
+          <option value="0">0 평가 불완전</option>
+          <option value="1">1 정상</option>
+          <option value="2">2 거의 확실히 양성</option>
+          <option value="3">3 저위험</option>
+          <option value="4">4 중간 위험</option>
+          <option value="5">5 고위험</option>
+        </select>
+      </label>
+      <label>CT 소견<textarea id="eCt"></textarea></label>
+      <label>MRI 소견<textarea id="eMri"></textarea></label>
+      <label>메모<textarea id="eMemo"></textarea></label>
+      <div class="dlg-actions">
+        <button class="btn ghost" value="cancel" formnovalidate>취소</button>
+        <button class="btn" value="save" id="eSave">수정 저장</button>
+      </div>
+    </form>
+  </dialog>
+
   <footer>
-    ACR O-RADS US v2022 (2022년 11월 발표) 위험 분류표, Classic Benign Lesions 표, IOTA Simple Rules를 기준으로 만들었습니다. 진료 판단을 돕는 참고 도구이며, 최종 판정과 관리 결정은 영상 소견 전체와 임상 정보를 종합해 전문의가 내려야 합니다.
+    ACR O-RADS US v2022 (2022년 11월 발표) 위험 분류표, Classic Benign Lesions 표, IOTA Simple Rules, IOTA ADNEX(Van Calster 등, BMJ 2014;349:g5920 부록 D, CA-125 없는 모델은 BMJ 2020;370:m2614 부록 4), ACR O-RADS MRI Risk Score(2020)를 기준으로 만들었습니다. ADNEX는 논문 공식으로 직접 계산한 값이며 IOTA 공식 인증 앱은 아닙니다. 진료 판단을 돕는 참고 도구이며, 최종 판정과 관리 결정은 영상 소견 전체와 임상 정보를 종합해 전문의가 내려야 합니다.
   </footer>
 </div>
 
@@ -630,80 +852,435 @@ footer{margin-top:40px;color:var(--muted);font-size:0.8rem;max-width:80ch}
   document.getElementById('ascites').addEventListener('change', e=>{ S.ascites = e.target.checked; render(); });
   bar.addEventListener('click', ()=>{ document.getElementById('result').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'}); });
 
+  // --- Tumor markers ---
+  const TM=[
+    {k:'ca125', n:'CA-125', u:'U/mL', cut:35},
+    {k:'ca199', n:'CA19-9', u:'U/mL', cut:37},
+    {k:'roma_pre', n:'Pre ROMA', sub:'폐경 전 기준', u:'%', cut:11.4},
+    {k:'roma_post', n:'Post ROMA', sub:'폐경 후 기준', u:'%', cut:29.9},
+    {k:'cea', n:'CEA', u:'ng/mL', cut:5}
+  ];
+  const CUTKEY='orads-tm-cutoffs-v1';
+  try{ const saved=JSON.parse(localStorage.getItem(CUTKEY)||'{}'); TM.forEach(m=>{ if(typeof saved[m.k]==='number') m.cut=saved[m.k]; }); }catch(e){}
+  function saveCuts(){ try{ const o={}; TM.forEach(m=>o[m.k]=m.cut); localStorage.setItem(CUTKEY, JSON.stringify(o)); }catch(e){} }
+  const tmGrid=document.getElementById('tmGrid');
+  tmGrid.innerHTML='<span class="h">항목</span><span class="h">수치</span><span class="h">기준치 (초과 시 상승)</span><span class="h">판정</span>'+TM.map(m=>
+    '<span class="nm">'+m.n+(m.sub?'<small>'+m.sub+'</small>':'')+'</span>'+
+    '<input type="number" inputmode="decimal" step="any" min="0" data-tm="'+m.k+'" aria-label="'+m.n+' 수치 ('+m.u+')" placeholder="'+m.u+'">'+
+    '<input type="number" inputmode="decimal" step="any" min="0" class="cut" data-cut="'+m.k+'" aria-label="'+m.n+' 기준치" value="'+m.cut+'">'+
+    '<span class="tm-st na" id="tmst-'+m.k+'">–</span>').join('');
+  function tmVal(m){ const el=tmGrid.querySelector('[data-tm="'+m.k+'"]'); const v=parseFloat(el.value); return isNaN(v)?null:v; }
+  function tmStatus(m){ const v=tmVal(m); if(v===null) return null; return v>m.cut?'상승':'정상'; }
+  function renderTm(){
+    TM.forEach(m=>{ const st=tmStatus(m), el=document.getElementById('tmst-'+m.k);
+      el.textContent = st||'–'; el.className='tm-st '+(st==='상승'?'up':st==='정상'?'ok':'na'); });
+  }
+  tmGrid.addEventListener('input', e=>{
+    const c=e.target.dataset.cut;
+    if(c){ const v=parseFloat(e.target.value); if(!isNaN(v)){ TM.find(m=>m.k===c).cut=v; saveCuts(); } }
+    renderTm();
+  });
+  function tmSnapshot(){
+    const o={}; TM.forEach(m=>{ const v=tmVal(m); if(v!==null) o[m.k]={v, cut:m.cut, st:tmStatus(m)}; }); return o;
+  }
+  function tmText(tm){
+    if(!tm) return '';
+    return TM.filter(m=>tm[m.k]).map(m=>m.n+' '+tm[m.k].v+(tm[m.k].st==='상승'?' ↑':'')).join(', ');
+  }
+  function clearTm(){ tmGrid.querySelectorAll('[data-tm]').forEach(i=>i.value=''); renderTm(); }
+
+  // --- IOTA ADNEX ---
+  // Coefficients: Van Calster et al., BMJ 2014;349:g5920, suppl. appendix D (with CA-125);
+  // BMJ 2020;370:m2614, suppl. appendix 4 (without CA-125). Order:
+  // intercept, age, log2(CA-125), log2(lesion mm), solid/lesion, (solid/lesion)^2, >10 locules, papillations (0-4), shadows, ascites, oncology centre.
+  // Checked against the BMJ 2014 worked example (37.4 / 10.8 / 8.4 / 11.0 %, and 25.2 / 8.3 / 35.8 / 11.5 % without CA-125).
+  const ADX={
+    with:{bl:[-7.577663,0.004506,0.111642,0.372046,6.967853,-5.65588,1.375079,0.604238,-2.04157,0.971061,0.953043],
+      s1:[-12.276041,0.017260,0.197249,0.873530,9.583053,-5.83319,0.791873,0.400369,-1.87763,0.452731,0.452484],
+      s24:[-14.915830,0.051239,0.765456,0.430477,10.37696,-5.70975,0.273692,0.389874,-2.35516,1.348408,0.459021],
+      met:[-11.909267,0.033601,0.276166,0.449025,6.644939,-2.30330,0.899980,0.215645,-2.49845,1.636407,0.808887]},
+    without:{bl:[-7.412534,0.003489,0,0.430701,7.117925,-5.74135,1.343699,0.607211,-2.11885,1.167767,0.983227],
+      s1:[-12.201607,0.017607,0,0.98728,10.07145,-6.17742,0.763081,0.410449,-1.98073,0.77054,0.543677],
+      s24:[-12.826207,0.045172,0,0.759002,11.83296,-6.64336,0.316444,0.390959,-2.94082,2.691276,0.929483],
+      met:[-11.424379,0.033407,0,0.560396,7.264105,-2.77392,0.983394,0.199164,-2.63702,2.185574,0.906249]}
+  };
+  const ONCKEY='orads-adnex-onc-v1';
+  try{ const o=localStorage.getItem(ONCKEY); if(o==='1'||o==='0') S.ax_onc=o; }catch(e){}
+  function numIn(id){ const v=parseFloat(document.getElementById(id).value); return isNaN(v)?null:v; }
+  function adnexCompute(){
+    const age=numIn('axAge'), les=numIn('axLes'), sol=numIn('axSol');
+    const ca=tmVal(TM[0]);
+    const miss=[];
+    if(age===null) miss.push('나이'); if(les===null) miss.push('병변 최대 직경'); if(sol===null) miss.push('고형 성분 직경');
+    [['ax_loc','방 10개 초과'],['ax_pp','Papillary projection'],['ax_sh','Acoustic shadow'],['ax_asc','복수'],['ax_onc','검사 기관']].forEach(([k,n])=>{ if(S[k]==null) miss.push(n); });
+    if(miss.length) return {missing:miss};
+    if(age<0||age>120) return {error:'나이를 다시 확인하세요.'};
+    if(les<=0) return {error:'병변 최대 직경은 0보다 커야 합니다.'};
+    if(sol<0||sol>les) return {error:'고형 성분 직경은 0 이상, 병변 최대 직경 이하여야 합니다.'};
+    if(ca!==null && ca<=0) return {error:'CA-125는 0보다 커야 합니다.'};
+    const useCa = ca!==null, C = useCa?ADX.with:ADX.without, pst=sol/les;
+    const x=[1,age,useCa?Math.log2(ca):0,Math.log2(les),pst,pst*pst,+S.ax_loc,Math.min(+S.ax_pp,4),+S.ax_sh,+S.ax_asc,+S.ax_onc];
+    const z={}; let d=1; Object.keys(C).forEach(k=>{ z[k]=C[k].reduce((s,c,i)=>s+c*x[i],0); d+=Math.exp(z[k]); });
+    const p={benign:1/d}; Object.keys(z).forEach(k=>p[k]=Math.exp(z[k])/d);
+    return {model: useCa?'CA-125 포함 모델':'CA-125 없는 모델', ca, p, total:1-p.benign,
+      inputs:{age, ca125:ca, lesion:les, solid:sol, locules:+S.ax_loc, pp:+S.ax_pp, shadows:+S.ax_sh, ascites:+S.ax_asc, onc:+S.ax_onc}};
+  }
+  const pct=v=>(Math.round(v*1000)/10).toFixed(1)+'%';
+  let adxCurrent=null;
+  function renderAdnex(){
+    const r=adnexCompute(); adxCurrent = r.p ? r : null;
+    const el=document.getElementById('adnexCard');
+    let h='<div class="t note">IOTA ADNEX</div>';
+    if(r.p){
+      const col = r.total>=0.5?'var(--r5)':r.total>=0.1?'var(--r4)':'var(--r2)';
+      h+='<div class="adx-total"><b style="color:'+col+'">'+pct(r.total)+'</b><span>악성 위험</span></div>';
+      h+='<p class="note" style="margin:0">'+(r.total>=0.1?'10% 이상: 악성 위험군':'10% 미만: 저위험')+' · '+r.model+'</p>';
+      const rows=[['양성','benign','var(--r2)'],['Borderline','bl','var(--r3)'],['Stage I','s1','var(--r4)'],['Stage II–IV','s24','var(--r5)'],['전이성','met','var(--r1)']];
+      h+='<div class="adx-rows">'+rows.map(([n,k,c])=>'<div class="adx-row"><span>'+n+'</span><span class="tr"><i style="width:'+(r.p[k]*100).toFixed(1)+'%;background:'+c+'"></i></span><span class="pc">'+pct(r.p[k])+'</span></div>').join('')+'</div>';
+    } else if(r.error){
+      h+='<div class="warn">'+esc(r.error)+'</div>';
+    } else {
+      h+='<div class="iota-v" style="color:var(--muted)">입력 전</div><p style="margin:0;font-size:0.9rem">남은 항목: <strong>'+esc(r.missing.join(', '))+'</strong></p>';
+    }
+    el.innerHTML=h;
+  }
+  const adxSec=document.getElementById('adxSec');
+  adxSec.addEventListener('click', e=>{
+    const b=e.target.closest('button[data-k="ax_onc"]');
+    if(b){ try{ localStorage.setItem(ONCKEY, b.dataset.v); }catch(err){} }
+    renderAdnex();
+  });
+  adxSec.addEventListener('input', renderAdnex);
+  tmGrid.addEventListener('input', renderAdnex);
+  function clearAdnex(){
+    ['axAge','axLes','axSol'].forEach(id=>document.getElementById(id).value='');
+    ['ax_loc','ax_pp','ax_sh','ax_asc'].forEach(k=>S[k]=null);
+    render(); renderAdnex();
+  }
+  const YN=v=>v==null?'':(v?'예':'아니오');
+
+  // --- O-RADS MRI (ACR O-RADS MRI Risk Score, 2020) ---
+  const MR_KEYS=['mr_done','mr_perit','mr_type','mr_wall','mr_fluid','mr_lipid','mr_dark','mr_dce','mr_tic','mr_30'];
+  const MR_RESET={mr_done:MR_KEYS.slice(1), mr_perit:MR_KEYS.slice(2), mr_type:MR_KEYS.slice(3), mr_wall:['mr_fluid'], mr_dark:['mr_dce','mr_tic','mr_30'], mr_dce:['mr_tic','mr_30']};
+  const MR_LABEL={mr_done:'MRI 평가',mr_perit:'복막 결절',mr_type:'병변 종류',mr_wall:'벽 조영증강',mr_fluid:'내용물',mr_lipid:'조영증강 고형 조직',mr_dark:'Dark T2/DWI',mr_dce:'조영 방식',mr_tic:'Time-intensity curve',mr_30:'30–40초 조영증강'};
+  const MR_CAT={0:{k:'평가 불완전',ppv:'해당 없음'},1:{k:'정상 난소',ppv:'해당 없음'},2:{k:'거의 확실히 양성',ppv:'악성 PPV <0.5%'},3:{k:'저위험',ppv:'악성 PPV 약 5%'},4:{k:'중간 위험',ppv:'악성 PPV 약 50%'},5:{k:'고위험',ppv:'악성 PPV 약 90%'}};
+  S.mr_done=null;
+  function mrVisible(){
+    const v=new Set(['mr_done']);
+    if(S.mr_done==='1'){ v.add('mr_perit');
+      if(S.mr_perit==='0'){ v.add('mr_type');
+        if(S.mr_type==='uni'){ v.add('mr_wall'); if(S.mr_wall==='smooth') v.add('mr_fluid'); }
+        if(S.mr_type==='lipid') v.add('mr_lipid');
+        if(S.mr_type==='solid'){ v.add('mr_dark'); if(S.mr_dark==='0'){ v.add('mr_dce'); if(S.mr_dce==='dce') v.add('mr_tic'); if(S.mr_dce==='nodce') v.add('mr_30'); } }
+      } }
+    return v;
+  }
+  function mriCompute(){
+    if(S.mr_done==null || S.mr_done==='na') return {none:true};
+    if(S.mr_done==='0') return {score:0, reason:'평가 불완전 (조영 영상 없음 등)'};
+    const v=mrVisible(), miss=MR_KEYS.filter(k=>v.has(k)&&S[k]==null).map(k=>MR_LABEL[k]);
+    if(miss.length) return {missing:miss};
+    if(S.mr_perit==='1') return {score:5, reason:'복막, 장간막, 대망 결절 또는 불규칙 비후'};
+    switch(S.mr_type){
+      case 'none':
+        if(S.meno==='early'||S.meno==='late') return {blocked:'폐경 후에는 생리적 소견(score 1)으로 분류하지 않습니다. 병변 종류를 다시 고르세요.'};
+        return {score:1, reason:'병변 없음 또는 생리적 소견 (폐경 전, 3 cm 이하)', note: S.meno?null:'폐경 전 여성에게만 해당합니다.'};
+      case 'tube': return {score:2, reason:'Hydrosalpinx 또는 paraovarian cyst, 조영증강 고형 조직 없음'};
+      case 'uni':
+        if(S.mr_wall==='none') return {score:2, reason:'Unilocular cyst, 벽 조영증강 없음 (내용물 무관)'};
+        return S.mr_fluid==='simple'
+          ? {score:2, reason:'Unilocular cyst, smooth 벽 조영증강, simple 또는 endometriotic 내용물'}
+          : {score:3, reason:'Unilocular cyst, smooth 벽 조영증강, hemorrhagic·proteinaceous·mucinous 내용물'};
+      case 'multi': return {score:3, reason:'Multilocular cyst, 조영증강 고형 조직 없음, 지방 없음'};
+      case 'lipid':
+        return S.mr_lipid==='large'
+          ? {score:4, reason:'지방 함유 병변, 많은 양의 조영증강 고형 조직'}
+          : {score:2, reason:'지방 함유 병변, 조영증강 고형 조직 없음 또는 작은 Rokitansky 결절'};
+      case 'solid':
+        if(S.mr_dark==='1') return {score:2, reason:'고형 조직이 T2와 DWI에서 균일하게 어두움 (dark T2/dark DWI)'};
+        if(S.mr_dce==='dce') return {score:{low:3,int:4,high:5}[S.mr_tic], reason:'조영증강 고형 조직, '+{low:'low',int:'intermediate',high:'high'}[S.mr_tic]+'-risk time-intensity curve'};
+        return S.mr_30==='gt'
+          ? {score:5, reason:'조영증강 고형 조직, 비DCE 30–40초에서 자궁근층보다 강한 조영증강'}
+          : {score:4, reason:'조영증강 고형 조직, 비DCE 30–40초에서 자궁근층과 같거나 약한 조영증강'};
+    }
+    return {missing:['병변 종류']};
+  }
+  let mrCurrent=null, mrPrev={};
+  function renderMri(){
+    const v=mrVisible();
+    document.querySelectorAll('#mrSec [data-mf]').forEach(el=>{ el.hidden=!v.has(el.dataset.mf); });
+    document.querySelectorAll('#mrSec .seg button').forEach(b=>{ b.setAttribute('aria-pressed', String(S[b.dataset.k]!=null && String(S[b.dataset.k])===b.dataset.v)); });
+    const r=mriCompute(); mrCurrent = typeof r.score==='number' ? r : null;
+    const el=document.getElementById('mriCard');
+    let h='<div class="t note">O-RADS MRI</div>';
+    if(mrCurrent){
+      const c=MR_CAT[r.score];
+      h+='<div class="adx-total"><b style="color:'+riskColor(r.score)+'">'+r.score+'</b><span>'+c.k+'</span></div><p class="note" style="margin:0 0 8px">'+c.ppv+'</p><p style="margin:0;font-size:0.9rem">'+esc(r.reason)+'</p>';
+      if(r.note) h+='<div class="warn">'+esc(r.note)+'</div>';
+    } else if(r.blocked){ h+='<div class="warn">'+esc(r.blocked)+'</div>'; }
+    else if(r.missing){ h+='<div class="iota-v" style="color:var(--muted)">입력 중</div><p style="margin:0;font-size:0.9rem">남은 항목: <strong>'+esc(r.missing.join(', '))+'</strong></p>'; }
+    else { h+='<div class="iota-v" style="color:var(--muted)">'+(S.mr_done==='na'?'MRI 미시행':'입력 전')+'</div><p style="margin:0;font-size:0.9rem">MRI를 찍었다면 7번에 입력하세요.</p>'; }
+    el.innerHTML=h;
+    MR_KEYS.forEach(k=>mrPrev[k]=S[k]);
+  }
+  document.getElementById('mrSec').addEventListener('click', e=>{
+    const b=e.target.closest('.seg button'); if(!b) return;
+    const k=b.dataset.k;
+    if(mrPrev[k]!==S[k] && MR_RESET[k]) MR_RESET[k].forEach(x=>S[x]=null);
+    renderMri();
+  });
+  function clearMri(){ MR_KEYS.forEach(k=>S[k]=null); renderMri(); }
+  document.querySelector('[data-f="meno"]').addEventListener('click', ()=>renderMri());
+
   // --- Case log ---
   const KEY='orads-cases-v1';
-  function load(){ try{ const t=localStorage.getItem(KEY); return t?JSON.parse(t):[]; }catch(e){ return []; } }
+  function load(){ try{ const t=localStorage.getItem(KEY); const a=t?JSON.parse(t):[]; return Array.isArray(a)?a:[]; }catch(e){ return []; } }
   function store(list){ try{ localStorage.setItem(KEY, JSON.stringify(list)); return true; }catch(e){ return false; } }
   let cases = load();
   const PATHS=['Benign cyst','Cystadenoma','Borderline','Malignant','기타','미확인'];
+  const today=()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+  const exam=c=>c.examDate||c.date;
+  const logStatus=t=>{ document.getElementById('logStatus').textContent=t; };
+  const qEl=document.getElementById('q'), pfEl=document.getElementById('pf');
+  document.getElementById('examDate').value=today();
+
+  function iotaClass(c){ const s=c.iota||''; return s.startsWith('양성')?'B':s.startsWith('악성')?'M':s.startsWith('판정 불가')?'I':null; }
+  function matches(c){
+    if(pfEl.value && c.path!==pfEl.value) return false;
+    const q=qEl.value.trim().toLowerCase(); if(!q) return true;
+    return [c.caseId,c.findings,c.memo,c.ct,c.mri,c.path,c.reason,exam(c)].some(x=>String(x||'').toLowerCase().includes(q));
+  }
 
   function renderLog(){
-    const xt=document.getElementById('xtab'), tb=document.getElementById('table');
+    const xt=document.getElementById('xtab'), tb=document.getElementById('table'), fc=document.getElementById('fcount');
     if(!cases.length){
-      xt.innerHTML='<div class="empty">아직 기록이 없습니다. 판정 후 오른쪽의 기록 저장을 누르면 여기에 쌓입니다.</div>';
-      tb.innerHTML=''; tb.style.display='none'; return;
+      xt.innerHTML='<div class="empty">아직 기록이 없습니다. 판정 후 오른쪽의 기록 저장을 누르면 여기에 쌓입니다. 다른 기기의 백업 파일이 있으면 백업 불러오기로 가져오세요.</div>';
+      tb.innerHTML=''; tb.style.display='none'; fc.textContent=''; renderAnalysis(); return;
     }
     tb.style.display='';
     const scores=[0,1,2,3,4,5].filter(n=>cases.some(c=>c.score===n));
-    let h='<table class="xtab"><thead><tr><th>O-RADS × 병리</th>'+PATHS.map(p=>'<th>'+p+'</th>').join('')+'<th>합계</th></tr></thead><tbody>';
+    let h='<table class="xtab"><thead><tr><th>O-RADS US × 병리</th>'+PATHS.map(p=>'<th>'+p+'</th>').join('')+'<th>합계</th></tr></thead><tbody>';
     scores.forEach(n=>{
       const row=cases.filter(c=>c.score===n);
       h+='<tr><td><span class="pill" style="background:'+riskColor(n)+'">'+n+'</span></td>'+PATHS.map(p=>{const k=row.filter(c=>c.path===p).length; return '<td>'+(k||'·')+'</td>';}).join('')+'<td><strong>'+row.length+'</strong></td></tr>';
     });
     h+='</tbody></table>';
     xt.innerHTML=h;
-    let t='<table><thead><tr><th>기록일</th><th>증례 번호</th><th>O-RADS</th><th>IOTA</th><th>병리</th><th>소견</th><th>메모</th><th></th></tr></thead><tbody>';
-    cases.slice().reverse().forEach(c=>{
-      t+='<tr><td>'+esc(c.date)+'</td><td>'+esc(c.caseId||'')+'</td><td><span class="pill" style="background:'+riskColor(c.score)+'">'+c.score+'</span></td><td>'+esc(c.iota||'')+'</td><td>'+esc(c.path)+'</td><td class="wrap-cell">'+esc(c.findings)+'</td><td class="wrap-cell">'+esc(c.memo||'')+'</td><td><button class="del" data-id="'+c.id+'">삭제</button></td></tr>';
+    const list=cases.filter(matches).sort((a,b)=> (exam(b)||'').localeCompare(exam(a)||'') || ((b.updated||0)-(a.updated||0)));
+    fc.textContent = list.length===cases.length ? '전체 '+cases.length+'건' : cases.length+'건 중 '+list.length+'건';
+    if(!list.length){ tb.innerHTML='<div class="empty">조건에 맞는 기록이 없습니다. 검색어나 병리 결과 필터를 바꿔 보세요.</div>'; renderAnalysis(); return; }
+    let t='<table><thead><tr><th></th><th>검사일</th><th>증례 번호</th><th>O-RADS US</th><th>IOTA</th><th>ADNEX</th><th>O-RADS MRI</th><th>종양표지자</th><th>병리</th><th>CT</th><th>MRI</th><th>소견</th><th>메모</th></tr></thead><tbody>';
+    list.forEach(c=>{
+      const ax=c.adnex?pct(c.adnex.total):'';
+      const mr=(typeof c.mriScore==='number')?'<span class="pill" style="background:'+riskColor(c.mriScore)+'">'+c.mriScore+'</span>':'';
+      t+='<tr><td><div class="rowbtns"><button class="edit" data-id="'+c.id+'">수정</button><button class="del" data-id="'+c.id+'">삭제</button></div></td><td>'+esc(exam(c))+'</td><td>'+esc(c.caseId||'')+'</td><td><span class="pill" style="background:'+riskColor(c.score)+'">'+c.score+'</span></td><td>'+esc(c.iota||'')+'</td><td>'+esc(ax)+'</td><td>'+mr+'</td><td class="wrap-cell">'+esc(tmText(c.tm))+'</td><td>'+esc(c.path)+'</td><td class="wrap-cell">'+esc(c.ct||'')+'</td><td class="wrap-cell">'+esc(c.mri||'')+'</td><td class="wrap-cell">'+esc(c.findings)+'</td><td class="wrap-cell">'+esc(c.memo||'')+'</td></tr>';
     });
     t+='</tbody></table>';
     tb.innerHTML=t;
     tb.querySelectorAll('.del').forEach(b=>b.addEventListener('click',()=>{
-      cases=cases.filter(c=>c.id!==b.dataset.id); store(cases); renderLog();
+      const c=cases.find(x=>x.id===b.dataset.id); if(!c) return;
+      const label=(c.caseId?c.caseId+' ':'')+'('+exam(c)+', O-RADS '+c.score+')';
+      if(!confirm(label+' 기록을 삭제합니다. 되돌릴 수 없습니다.')) return;
+      cases=cases.filter(x=>x.id!==c.id); store(cases); renderLog();
+      logStatus(label+' 기록을 삭제했습니다.');
     }));
+    tb.querySelectorAll('.edit').forEach(b=>b.addEventListener('click',()=>openEdit(b.dataset.id)));
+    renderAnalysis();
   }
+  qEl.addEventListener('input', renderLog);
+  pfEl.addEventListener('change', renderLog);
 
+  // --- Edit ---
+  const dlg=document.getElementById('editDlg'); let editId=null;
+  function openEdit(id){
+    const c=cases.find(x=>x.id===id); if(!c) return; editId=id;
+    document.getElementById('editSub').textContent='O-RADS US '+c.score+(c.findings?' · '+c.findings:'');
+    document.getElementById('eDate').value=exam(c)||'';
+    document.getElementById('eCase').value=c.caseId||'';
+    document.getElementById('ePath').value=PATHS.includes(c.path)?c.path:'미확인';
+    document.getElementById('eMr').value=(typeof c.mriScore==='number')?String(c.mriScore):'';
+    document.getElementById('eCt').value=c.ct||'';
+    document.getElementById('eMri').value=c.mri||'';
+    document.getElementById('eMemo').value=c.memo||'';
+    if(typeof dlg.showModal==='function') dlg.showModal(); else dlg.setAttribute('open','');
+  }
+  dlg.addEventListener('close', ()=>{
+    if(dlg.returnValue!=='save' || !editId) { editId=null; return; }
+    const c=cases.find(x=>x.id===editId); editId=null; if(!c) return;
+    c.examDate=document.getElementById('eDate').value||exam(c);
+    c.caseId=document.getElementById('eCase').value.trim();
+    c.path=document.getElementById('ePath').value;
+    const mv=document.getElementById('eMr').value;
+    if(mv===''){ delete c.mriScore; } else if(String(c.mriScore)!==mv){ c.mriScore=+mv; c.mriReason='수정 화면에서 직접 입력'; }
+    c.ct=document.getElementById('eCt').value.trim();
+    c.mri=document.getElementById('eMri').value.trim();
+    c.memo=document.getElementById('eMemo').value.trim();
+    c.updated=Date.now();
+    const ok=store(cases); renderLog();
+    logStatus(ok?((c.caseId||'기록')+' 수정을 저장했습니다.'):'저장 공간을 쓸 수 없어 이번 방문 동안만 유지됩니다.');
+  });
+
+  // --- Save new case ---
   saveBtn.addEventListener('click', ()=>{
     if(!current || typeof current.score!=='number') return;
+    const now=Date.now();
     const rec = {
-      id: Date.now().toString(36)+Math.random().toString(36).slice(2,6),
-      date: new Date().toISOString().slice(0,10),
+      id: now.toString(36)+Math.random().toString(36).slice(2,6),
+      date: today(),
+      examDate: document.getElementById('examDate').value || today(),
       caseId: document.getElementById('caseId').value.trim(),
       score: current.score,
       reason: current.reason,
       findings: summarize(S),
       meno: MENO[S.meno]||'',
       iota: (function(){const r=iotaResult(); return r.feats? r.label+' ('+r.feats+')' : '';})(),
+      tm: tmSnapshot(),
+      adnex: adxCurrent ? {model:adxCurrent.model, total:adxCurrent.total, p:adxCurrent.p, inputs:adxCurrent.inputs} : null,
+      ct: document.getElementById('ctNote').value.trim(),
+      mri: document.getElementById('mriNote').value.trim(),
       path: document.getElementById('path').value,
-      memo: document.getElementById('memo').value.trim()
+      memo: document.getElementById('memo').value.trim(),
+      updated: now
     };
+    if(mrCurrent){ rec.mriScore=mrCurrent.score; rec.mriReason=mrCurrent.reason; }
     cases.push(rec);
     const ok = store(cases);
     const st=document.getElementById('saveStatus');
     st.textContent = ok ? '저장했습니다. 아래 증례 기록에서 확인하세요.' : '이 브라우저에서는 저장 공간을 쓸 수 없어 이번 방문 동안만 유지됩니다.';
     document.getElementById('caseId').value=''; document.getElementById('memo').value=''; document.getElementById('path').value='미확인';
+    document.getElementById('ctNote').value=''; document.getElementById('mriNote').value='';
+    clearTm(); clearAdnex(); clearMri();
+    qEl.value=''; pfEl.value='';
     renderLog();
   });
 
+  // --- Backup ---
+  // In claude.ai the viewer saves files through the downloads capability; elsewhere (GitHub Pages, a local file) a normal link works.
+  let dlNs=null;
+  const inClaude = !!(window.claude && typeof window.claude.use==='function');
+  if(inClaude){ window.claude.use('downloads').then(ns=>{ dlNs=ns; }).catch(()=>{}); }
+  document.getElementById('backupBtn').addEventListener('click', async ()=>{
+    if(!cases.length){ logStatus('저장할 기록이 없습니다.'); return; }
+    const data={app:'orads-iota-calculator', version:2, exported:new Date().toISOString(), cases};
+    const json=JSON.stringify(data,null,1);
+    const filename='orads-backup-'+today().replace(/-/g,'')+'.json';
+    const done='백업 파일('+cases.length+'건)을 저장했습니다. 다른 기기에서는 백업 불러오기로 가져오세요.';
+    if(dlNs){
+      try{ await dlNs.save({filename, data:json}); logStatus(done); }
+      catch(e){
+        const c=e&&e.code;
+        if(c==='declined') logStatus('백업 저장을 취소했습니다.');
+        else if(c==='rate_limited') logStatus('저장 창이 이미 열려 있거나 잠시 바빠요. 조금 뒤 다시 눌러 주세요.');
+        else if(c==='host_unavailable') logStatus('이 앱에서는 파일을 저장할 수 없어요. 브라우저나 컴퓨터에서 열어 저장하세요.');
+        else logStatus('이 화면에서는 파일을 저장할 수 없어요. GitHub 주소로 열어서 저장하세요.');
+      }
+      return;
+    }
+    if(inClaude){ logStatus('저장 기능을 준비하는 중이거나 이 화면에서는 쓸 수 없어요. 잠시 뒤 다시 눌러 보거나 GitHub 주소로 열어서 저장하세요.'); return; }
+    const blob=new Blob([json],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+    logStatus(done);
+  });
+  const restoreFile=document.getElementById('restoreFile');
+  document.getElementById('restoreBtn').addEventListener('click', ()=>{ restoreFile.value=''; restoreFile.click(); });
+  restoreFile.addEventListener('change', ()=>{
+    const f=restoreFile.files&&restoreFile.files[0]; if(!f) return;
+    const rd=new FileReader();
+    rd.onload=()=>{
+      let list;
+      try{ const d=JSON.parse(rd.result); list=Array.isArray(d)?d:d.cases; }catch(e){ logStatus('백업 파일을 읽지 못했습니다. 이 계산기에서 저장한 .json 파일인지 확인하세요.'); return; }
+      if(!Array.isArray(list)){ logStatus('백업 파일에 기록이 없습니다.'); return; }
+      const valid=list.filter(c=>c && typeof c.id==='string' && typeof c.score==='number');
+      let added=0, updated=0, same=0;
+      valid.forEach(c=>{
+        const i=cases.findIndex(x=>x.id===c.id);
+        if(i<0){ cases.push(c); added++; }
+        else if((c.updated||0)>(cases[i].updated||0)){ cases[i]=c; updated++; }
+        else same++;
+      });
+      const ok=store(cases); renderLog();
+      const skipped=list.length-valid.length;
+      logStatus((ok?'':'저장 공간을 쓸 수 없어 이번 방문 동안만 유지됩니다. ')+'불러오기 완료: '+added+'건 추가, '+updated+'건 최신 내용으로 갱신, '+same+'건은 이미 있음'+(skipped?', '+skipped+'건은 형식이 맞지 않아 건너뜀':'')+'.');
+    };
+    rd.onerror=()=>logStatus('파일을 읽지 못했습니다.');
+    rd.readAsText(f);
+  });
+
+  // --- Analysis ---
+  const TRUTH={'Benign cyst':0,'Cystadenoma':0,'Borderline':1,'Malignant':1};
+  function frac(a,b){ return b? '<span class="big">'+Math.round(a/b*100)+'%</span><span class="sub">'+a+'/'+b+'</span>' : '<span class="sub">–</span>'; }
+  function metrics(list, pred){
+    let tp=0,fn=0,fp=0,tn=0,ex=0;
+    list.forEach(c=>{ const p=pred(c); if(p===null||p===undefined){ ex++; return; } const t=TRUTH[c.path];
+      if(t&&p) tp++; else if(t&&!p) fn++; else if(!t&&p) fp++; else tn++; });
+    return {tp,fn,fp,tn,ex,n:tp+fn+fp+tn};
+  }
+  function renderAnalysis(){
+    const el=document.getElementById('anaBody');
+    const list=cases.filter(c=>c.path in TRUTH);
+    if(!list.length){ el.innerHTML='<div class="empty" style="background:var(--surface);border:1px solid var(--line);border-radius:14px">병리 결과가 입력된 케이스가 아직 없습니다. 기록의 수정 버튼으로 병리 결과를 채우면 여기서 각 체계의 성능을 볼 수 있습니다.</div>'; return; }
+    const cnt=p=>list.filter(c=>c.path===p).length;
+    const tests=[
+      ['O-RADS US 4 이상','4–5점을 악성으로',c=>c.score===0?null:c.score>=4],
+      ['O-RADS US 3 이상','3–5점을 악성으로',c=>c.score===0?null:c.score>=3],
+      ['IOTA Simple Rules','판정 불가는 제외',c=>{const k=iotaClass(c); return k==='M'?true:k==='B'?false:null;}],
+      ['IOTA Simple Rules','판정 불가를 악성으로',c=>{const k=iotaClass(c); return k==='M'||k==='I'?true:k==='B'?false:null;}],
+      ['ADNEX 10% 이상','악성 위험 10% 이상을 악성으로',c=>c.adnex?c.adnex.total>=0.1:null],
+      ['O-RADS MRI 4 이상','4–5점을 악성으로',c=>(typeof c.mriScore!=='number'||c.mriScore===0)?null:c.mriScore>=4]
+    ];
+    let h='<div class="ana"><div class="ana-sum"><span>분석 대상 <b>'+list.length+'</b>건</span><span>Benign cyst '+cnt('Benign cyst')+'</span><span>Cystadenoma '+cnt('Cystadenoma')+'</span><span>Borderline '+cnt('Borderline')+'</span><span>Malignant '+cnt('Malignant')+'</span></div>';
+    if(list.length<30) h+='<div class="warn" style="margin:0">케이스가 30건 미만이라 숫자가 몇 건에 따라 크게 흔들립니다. 분수(맞힌 수/전체)를 함께 보세요.</div>';
+    h+='<div class="scroll"><table><thead><tr><th>체계</th><th>민감도</th><th>특이도</th><th>PPV</th><th>NPV</th><th>제외</th></tr></thead><tbody>';
+    tests.forEach(([n,sub,f])=>{
+      const m=metrics(list,f);
+      h+='<tr><td><strong>'+n+'</strong><span class="sub">'+sub+'</span></td><td>'+frac(m.tp,m.tp+m.fn)+'</td><td>'+frac(m.tn,m.tn+m.fp)+'</td><td>'+frac(m.tp,m.tp+m.fp)+'</td><td>'+frac(m.tn,m.tn+m.fn)+'</td><td><span class="sub">'+m.ex+'건</span></td></tr>';
+    });
+    h+='</tbody></table></div>';
+    const bl=list.filter(c=>c.path==='Borderline');
+    if(bl.length){
+      const caught=f=>{ const v=bl.filter(c=>f(c)!==null); return frac(v.filter(c=>f(c)).length, v.length); };
+      const adxTop=bl.filter(c=>c.adnex);
+      const top=adxTop.filter(c=>{ const p=c.adnex.p; return p.bl>=p.s1 && p.bl>=p.s24 && p.bl>=p.met; }).length;
+      h+='<div class="scroll"><table><thead><tr><th>Borderline '+bl.length+'건</th><th>O-RADS US 4 이상</th><th>IOTA 악성</th><th>ADNEX 10% 이상</th><th>ADNEX가 borderline을 가장 높게</th><th>O-RADS MRI 4 이상</th></tr></thead><tbody><tr><td>악성 쪽으로 잡은 비율</td>'
+        +'<td>'+caught(tests[0][2])+'</td><td>'+caught(tests[2][2])+'</td><td>'+caught(tests[4][2])+'</td><td>'+frac(top,adxTop.length)+'</td><td>'+caught(tests[5][2])+'</td></tr></tbody></table></div>'
+        +'<p class="note" style="margin:0">"ADNEX가 borderline을 가장 높게"는 ADNEX의 악성 아형(borderline, stage I, stage II–IV, 전이성) 중 borderline 확률이 가장 높았던 비율입니다.</p>';
+    }
+    el.innerHTML=h+'</div>';
+  }
+
+  // --- CSV / clear ---
   function toCsv(){
     const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
-    const head=['기록일','증례번호','O-RADS','판정근거','소견','IOTA Simple Rules','폐경상태','병리','메모'];
-    const rows=cases.map(c=>[c.date,c.caseId,c.score,c.reason,c.findings,c.iota||'',c.meno,c.path,c.memo].map(q).join(','));
+    const tmHead=[]; TM.forEach(m=>{ tmHead.push(m.n+' ('+m.u+')', m.n+' 판정'); });
+    const adxHead=['ADNEX 모델','ADNEX 악성 위험(%)','ADNEX 양성(%)','ADNEX Borderline(%)','ADNEX Stage I(%)','ADNEX Stage II-IV(%)','ADNEX 전이성(%)',
+      'ADNEX 나이','ADNEX 병변 직경(mm)','ADNEX 고형 성분 직경(mm)','ADNEX 방 10개 초과','ADNEX papillary 개수','ADNEX shadow','ADNEX 복수','ADNEX 부인종양 전문 기관'];
+    const head=['검사일','기록일','증례번호','O-RADS US','판정근거','소견','IOTA Simple Rules'].concat(adxHead,['O-RADS MRI','O-RADS MRI 근거'],tmHead,['CT 소견','MRI 소견','폐경상태','병리','메모']);
+    const r1=v=>v==null?'':Math.round(v*1000)/10;
+    const rows=cases.slice().sort((a,b)=>(exam(a)||'').localeCompare(exam(b)||'')).map(c=>{
+      const tmCols=[]; TM.forEach(m=>{ const x=c.tm&&c.tm[m.k]; tmCols.push(x?x.v:'', x?x.st:''); });
+      const a=c.adnex, i=a&&a.inputs;
+      const adxCols = a ? [a.model, r1(a.total), r1(a.p.benign), r1(a.p.bl), r1(a.p.s1), r1(a.p.s24), r1(a.p.met),
+        i.age, i.lesion, i.solid, YN(i.locules), i.pp>=4?'4개 이상':i.pp, YN(i.shadows), YN(i.ascites), YN(i.onc)] : adxHead.map(()=> '');
+      const mrCols=[typeof c.mriScore==='number'?c.mriScore:'', c.mriReason||''];
+      return [exam(c),c.date,c.caseId,c.score,c.reason,c.findings,c.iota||''].concat(adxCols,mrCols,tmCols,[c.ct||'',c.mri||'',c.meno,c.path,c.memo]).map(q).join(',');
+    });
     return [head.map(q).join(',')].concat(rows).join('\n');
   }
   document.getElementById('copyCsv').addEventListener('click', async ()=>{
-    const st=document.getElementById('logStatus'); const box=document.getElementById('csvBox');
-    if(!cases.length){ st.textContent='복사할 기록이 없습니다.'; return; }
+    const box=document.getElementById('csvBox');
+    if(!cases.length){ logStatus('복사할 기록이 없습니다.'); return; }
     const csv=toCsv();
-    try{ await navigator.clipboard.writeText(csv); st.textContent='CSV를 복사했습니다. 엑셀에 붙여넣으세요.'; box.hidden=true; }
-    catch(e){ box.hidden=false; box.value=csv; box.focus(); box.select(); st.textContent='자동 복사가 막혀 있어요. 아래 내용을 직접 복사하세요.'; }
+    try{ await navigator.clipboard.writeText(csv); logStatus('CSV를 복사했습니다. 엑셀에 붙여넣으세요.'); box.hidden=true; }
+    catch(e){ box.hidden=false; box.value=csv; box.focus(); box.select(); logStatus('자동 복사가 막혀 있어요. 아래 내용을 직접 복사하세요.'); }
   });
   document.getElementById('clearAll').addEventListener('click', ()=>{
     if(!cases.length) return;
-    if(confirm('저장된 증례 '+cases.length+'건을 모두 삭제합니다. 되돌릴 수 없습니다.')){ cases=[]; store(cases); renderLog(); document.getElementById('logStatus').textContent='전체 삭제했습니다.'; }
+    if(confirm('저장된 증례 '+cases.length+'건을 모두 삭제합니다. 되돌릴 수 없습니다. 먼저 백업 파일을 저장해 두는 것을 권합니다.')){ cases=[]; store(cases); renderLog(); logStatus('전체 삭제했습니다.'); }
   });
 
-  render(); renderIota(); renderLog();
+  render(); renderIota(); renderTm(); renderAdnex(); renderMri(); renderLog();
 })();
 </script>
 </body>
